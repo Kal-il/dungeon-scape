@@ -1,26 +1,63 @@
-Dungeon Escape
-==============
+# Dungeon Escape
 
-Dungeon Escape é um jogo simples feito com PgZero em Python. O objetivo do jogador é atravessar o mapa e alcançar o ponto final sem ser pego pelos inimigos.
+Pequeno jogo feito com `pgzero` (Pygame Zero).
 
-Requisitos
-----------
-- Python 3.8 ou superior
-- PgZero instalado (pip install pgzero)
+**Arquivo principal:** `intro.py`
 
-Como Jogar
-----------
-- Use as teclas de seta para mover o personagem.
-- Evite os inimigos. Se colidir com um deles, o jogo volta ao menu.
-- Alcance o ponto final (ícone da faca) para vencer.
-- Ao vencer, uma tela de vitória será exibida com opção de voltar ao menu.
+**Estrutura:**
+- `intro.py` - código do jogo
+- `images/` - imagens/tiles/sprites
+- `music/` - músicas
+- `sounds/` - efeitos sonoros
 
-Controles
----------
-- Setas direcionais: mover
-- Mouse: clicar em botões do menu
+**Requisitos (virtualenv):**
+- Python 3.8+ recomendado
+- `pgzero` (que depende de `pygame`)
 
-Créditos
---------
-Sprites e sons foram criados ou adaptados para fins de demonstração. O jogo foi desenvolvido como um projeto de exemplo com PgZero.
+**Instalação (Linux)**
+1. Criar e ativar um venv:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+```
+2. Instalar pacotes Python:
+```bash
+pip install pgzero pygame
+```
+3. (Opcional) Criar `requirements.txt` com:
+```
+pgzero
+pygame
+```
+e instalar com `pip install -r requirements.txt`.
+
+Se a instalação do `pygame` falhar, instale dependências do sistema (exemplo Debian/Ubuntu):
+```bash
+sudo apt update
+sudo apt install build-essential libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev libportmidi-dev libswscale-dev
+```
+e tente reinstalar o `pygame`.
+
+**Como rodar**
+- Com `pgzrun` (recomendado):
+```bash
+pgzrun intro.py
+```
+- Ou diretamente com Python (às vezes necessário dependendo da versão):
+```bash
+python intro.py
+```
+
+**Controles / Jogabilidade**
+- Teclas de seta: mover o herói em grade por tiles.
+- Menu inicial: botões Start, Toggle Sound e Quit (clicar com mouse).
+- O objetivo é alcançar o portal (`portal`) no canto oposto.
+
+**Observações úteis**
+- Se o som não tocar, verifique `sounds_enabled` em `intro.py` e suas pastas `music/` e `sounds/` estarem preenchidas.
+- Se `pgzrun` não for encontrado, verifique se o venv está ativado e `pgzero` instalado.
+- Erros relacionados ao SDL/Áudio normalmente requerem as bibliotecas nativas (veja seção acima).
+
+Se quiser, eu crio também o `requirements.txt` e executo um teste básico de importação.
 
